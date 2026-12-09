@@ -1,0 +1,22 @@
+﻿id	label	x	y	cluster	weight<Links>	weight<Total link strength>	weight<Occurrences>	score<Avg. pub. year>
+3	adversarial attacks	0.032	-0.1265	2	13	19	6	2025.6667
+14	ai model poisoning attacks	1.0297	0.1596	1	10	28	3	2026
+16	ai models	0.6962	0.1152	1	10	28	3	2026
+23	backdoor poisoning attacks	1.0844	-0.0504	1	10	28	3	2026
+40	data poisoning	-0.7469	-0.0674	2	10	24	12	2025.6667
+59	feature poisoning attacks	0.8385	0.2429	1	10	28	3	2026
+61	generative ai	0.9905	-0.2201	1	10	28	3	2026
+74	knowledge poisoning	-1.0409	-0.1076	2	5	9	6	2026
+77	label poisoning attacks	0.8957	0.0243	1	10	28	3	2026
+78	large language model	-1.0396	-0.2627	2	4	4	3	2026
+80	large language models	-0.025	0.1474	3	17	44	13	2025.7692
+81	llm	-0.3847	0.3996	3	2	2	3	2025.6667
+82	llm security	-0.489	0.3066	3	6	8	4	2025.75
+83	llms	0.5688	-0.1044	1	11	30	5	2026
+93	noise injection attacks	0.7762	-0.108	1	10	28	3	2026
+104	prompt injection	-0.9135	-0.1626	2	6	8	4	2025.75
+111	rag poisoning attacks	0.8044	-0.2886	1	10	28	3	2026
+112	rag security	-0.6637	0.0864	2	8	9	3	2026
+121	retrieval-augmented generation	-0.672	-0.181	2	10	30	21	2025.8571
+122	retrieval-augmented generation (rag)	-0.7759	0.1684	2	6	8	4	2025.75
+144	vector databases	-0.9654	0.0291	2	6	9	3	2026

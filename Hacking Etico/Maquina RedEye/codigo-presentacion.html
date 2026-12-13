@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>RedEye — Exposición Hacking Ético</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  @page {
+    size: A4 landscape;
+    margin: 14mm 16mm;
+    background-color: #0e1117;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #0e1117;
+    color: #e6edf3;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+  .slide {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    page-break-inside: avoid;
+  }
+  .slide-header {
+    display: table;
+    width: 100%;
+    border-bottom: 1px solid #21262d;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .slide-num {
+    display: table-cell;
+    width: 36px;
+    font-weight: 700;
+    color: #f85149;
+    font-size: 11pt;
+  }
+  .slide-kicker {
+    display: table-cell;
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #8b949e;
+    font-weight: 600;
+  }
+  .slide-tag {
+    display: table-cell;
+    text-align: right;
+    font-size: 8pt;
+    color: #6e7681;
+  }
+  h1 {
+    font-size: 24pt;
+    color: #ffffff;
+    margin: 4px 0 6px 0;
+    letter-spacing: -0.5px;
+  }
+  h2 {
+    font-size: 15pt;
+    color: #ffffff;
+    margin: 0 0 8px 0;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.5pt;
+    color: #ff7b72;
+    margin: 8px 0 4px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  p {
+    margin: 0 0 8px 0;
+    color: #c9d1d9;
+  }
+  .subtitle {
+    font-size: 12pt;
+    color: #8b949e;
+    margin-bottom: 12px;
+  }
+  .badge {
+    display: inline-block;
+    background-color: rgba(248, 81, 73, 0.15);
+    color: #ff7b72;
+    border: 1px solid rgba(248, 81, 73, 0.4);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 8.5pt;
+    font-weight: 600;
+  }
+  .badge-green {
+    background-color: rgba(63, 185, 80, 0.15);
+    color: #7ee787;
+    border: 1px solid rgba(63, 185, 80, 0.4);
+  }
+  .cols {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin-top: 8px;
+  }
+  .col {
+    display: table-cell;
+    vertical-align: top;
+    padding-right: 12px;
+  }
+  .col:last-child {
+    padding-right: 0;
+  }
+  .box {
+    background-color: #0d1117;
+    border: 1px solid #21262d;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+  .box-fail {
+    border-left: 3px solid #f85149;
+  }
+  .box-ok {
+    border-left: 3px solid #3fb950;
+  }
+  .box-info {
+    border-left: 3px solid #58a6ff;
+  }
+  .label-fail {
+    color: #ff7b72;
+    font-weight: 700;
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .label-ok {
+    color: #7ee787;
+    font-weight: 700;
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .label-info {
+    color: #79c0ff;
+    font-weight: 700;
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .code-line {
+    background-color: #010409;
+    border: 1px solid #30363d;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 8.8pt;
+    color: #79c0ff;
+    margin-top: 6px;
+  }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6px;
+    font-size: 9.2pt;
+  }
+  table.data-table th {
+    background-color: #21262d;
+    color: #ffffff;
+    text-align: left;
+    padding: 6px 10px;
+    border-bottom: 1px solid #30363d;
+  }
+  table.data-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid #21262d;
+    color: #c9d1d9;
+  }
+  .step-row {
+    margin-bottom: 5px;
+    font-size: 9.5pt;
+  }
+  .step-num {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+    text-align: center;
+    background-color: #f85149;
+    color: #ffffff;
+    border-radius: 50%;
+    font-size: 8pt;
+    font-weight: 700;
+    margin-right: 6px;
+  }
+  .stat-num {
+    font-size: 18pt;
+    font-weight: 800;
+    color: #ff7b72;
+    display: block;
+  }
+  .meta-footer {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #21262d;
+    font-size: 8.5pt;
+    color: #8b949e;
+  }
+</style>
+</head>
+<body>
+
+<!-- DIAPOSITIVA 1 -->
+<div class="slide" style="border-top: 4px solid #f85149;">
+  <div class="slide-header">
+    <span class="slide-num">01</span>
+    <span class="slide-kicker">HACKING ÉTICO · CAPTURE THE FLAG</span>
+    <span class="slide-tag">airways.htb · Diciembre 2026</span>
+  </div>
+  <h1>RedEye</h1>
+  <p class="subtitle">Auditoría de intrusión sobre una máquina de Hack The Box &nbsp;·&nbsp; <span class="badge">Dificultad: Difícil</span> &nbsp;·&nbsp; Windows &amp; Active Directory · Caja negra</p>
+  <div class="cols">
+    <div class="col">
+      <div class="box">
+        <span class="label-info">Equipo</span>
+        <p style="margin:0;"><strong>José Ramsés Moreno González</strong><br><strong>Mario Rodríguez del Sastre</strong></p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box">
+        <span class="label-info">Asignatura</span>
+        <p style="margin:0;"><strong>Máster en Ciberseguridad · USAL</strong><br>Prof. Alonso González Briones</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIAPOSITIVA 2 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">02</span>
+    <span class="slide-kicker">HOJA DE RUTA</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2>Qué vamos a contar</h2>
+  <p>No solo <strong>cómo</strong> entramos, sino <strong>qué probamos que no funcionó</strong> y cómo lo resolvimos. El camino real, no la versión limpia.</p>
+  <div class="cols">
+    <div class="col">
+      <div class="box"><strong>01 · 02 Contexto y método</strong><br>La máquina, el entorno y nuestro proceso real.</div>
+      <div class="box"><strong>03 Acceso inicial</strong><br>Enumeración y RCE en GeoNetwork.</div>
+      <div class="box"><strong>04 Movimiento lateral</strong><br>De la DMZ a la red interna y la 1.ª bandera.</div>
+    </div>
+    <div class="col">
+      <div class="box"><strong>05 Escalada</strong><br>Active Directory hasta Domain Admin y la 2.ª bandera.</div>
+      <div class="box"><strong>06 Resultados</strong><br>Hallazgos y cómo mitigarlos.</div>
+      <div class="box box-ok"><span class="label-ok">∑ Objetivo cumplido</span><strong>Dos banderas</strong> y unas 60 horas de prueba y error.</div>
+    </div>
+  </div>
+</div>
+
+<!-- DIAPOSITIVA 3 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">03</span>
+    <span class="slide-kicker">01 · CONTEXTO</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2>La máquina</h2>
+  <p>RedEye es un dominio Windows (<strong>airways.htb</strong>) que atacamos a ciegas: solo teníamos su IP, sin usuarios ni contraseñas.</p>
+  <div class="cols">
+    <div class="col">
+      <div class="box">
+        <p style="margin:0;"><strong>Plataforma:</strong> Hack The Box · «RedEye»<br>
+        <strong>Dificultad:</strong> Difícil — la primera que hacíamos<br>
+        <strong>Tipo:</strong> Windows + Active Directory<br>
+        <strong>Objetivo:</strong> Dos banderas (<code>user.txt</code> y <code>root.txt</code>)</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box box-info">
+        <span class="label-info">La bandera de usuario (user.txt)</span>
+        Demuestra el acceso inicial al equipo.
+      </div>
+      <div class="box box-ok">
+        <span class="label-ok">La bandera de administrador (root.txt)</span>
+        Demuestra el control total del dominio.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIAPOSITIVA 4 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">04</span>
+    <span class="slide-kicker">01 · MÉTODO</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2>Cómo trabajamos</h2>
+  <p>Seguimos una metodología ordenada (<strong>PTES</strong>), en cinco fases. La idea importante: cada fase abre la siguiente.</p>
+  <div class="box" style="text-align:center; font-weight:700; color:#79c0ff;">
+    1 · Reconocimiento &nbsp;→&nbsp; 2 · Enumeración &nbsp;→&nbsp; 3 · Explotación &nbsp;→&nbsp; 4 · Post-explotación &nbsp;→&nbsp; 5 · Documentación
+  </div>
+  <div class="cols">
+    <div class="col">
+      <div class="box box-info">
+        <span class="label-info">Lo que aprendimos</span>
+        Una máquina Difícil no cae con herramientas automáticas: hay que enumerar a fondo y probar a mano.
+      </div>
+    </div>
+    <div class="col">
+      <div class="box box-ok">
+        <span class="label-ok">Cómo lo contamos</span>
+        En cada paso veréis qué <strong>probamos primero</strong>, por qué no salió, y qué acabó <strong>funcionando</strong>.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIAPOSITIVA 5 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">05</span>
+    <span class="slide-kicker">01 · ENTORNO</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2>El escenario</h2>
+  <p>GeoNetwork (<strong>GN01</strong>) es lo único accesible desde fuera. El dominio vive en una red interna a la que solo se llega <strong>a través de GN01</strong>.</p>
+  <div class="cols">
+    <div class="col">
+      <div class="box">
+        <span class="label-info">Perímetro / DMZ</span>
+        <strong>Atacante:</strong> Kali · VPN<br>
+        <strong>→ GN01 · DMZ:</strong> <code>geo.airways.htb</code> (Punto de pivote / túnel)
+      </div>
+    </div>
+    <div class="col">
+      <div class="box">
+        <span class="label-info">Red Interna · 192.168.100.0/24</span>
+        <strong>DC01:</strong> Controlador de dominio<br>
+        <strong>WKSTN01:</strong> Estación Windows
+      </div>
+    </div>
+  </div>
+  <div class="box box-info" style="margin-bottom:0;">
+    <strong>Por eso GeoNetwork no es el premio, es la puerta:</strong> toda la escalada ocurre dentro de esa red interna.
+  </div>
+</div>
+
+<!-- DIAPOSITIVA 6 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">06</span>
+    <span class="slide-kicker">02 · VISIÓN GLOBAL</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2>La cadena de ataque</h2>
+  <p>Ocho pasos. Cada uno nos dio la pista o el acceso para el siguiente.</p>
+  <div class="cols">
+    <div class="col">
+      <div class="step-row"><span class="step-num">1</span><strong>RCE en GeoNetwork</strong> → entramos en el servidor GN01</div>
+      <div class="step-row"><span class="step-num">2</span><strong>Credenciales de la base de datos</strong> en un fichero de configuración</div>
+      <div class="step-row"><span class="step-num">3</span><strong>Fichero protegido (VRT)</strong> → credenciales del chat (<code>gabby.t</code>)</div>
+      <div class="step-row"><span class="step-num">4</span><strong>Rocket.Chat</strong> → el bot <strong>Owen</strong> nos pide un enlace</div>
+    </div>
+    <div class="col">
+      <div class="step-row"><span class="step-num">5</span><strong>Relay NTLM a ADFS</strong> → robamos la sesión de Owen</div>
+      <div class="step-row"><span class="step-num">6</span><strong>DMs de Owen</strong> → cred. de <code>isabel.o</code> → RDP → <strong>user.txt</strong></div>
+      <div class="step-row"><span class="step-num">7</span><strong>Certificado abusivo (ESC13)</strong> → escritura sobre el dominio</div>
+      <div class="step-row"><span class="step-num">8</span><strong>GPO maliciosa (OUned)</strong> → administradores → <strong>root.txt</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- DIAPOSITIVA 7 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">07</span>
+    <span class="slide-kicker">02 · LA REALIDAD</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2>Nuestro proceso real</h2>
+  <p>Ese mapa de 8 pasos tan ordenado es el resultado. El camino para llegar a él fue mucho menos recto.</p>
+  <div class="cols">
+    <div class="col">
+      <div class="box" style="text-align:center;">
+        <span class="stat-num">~60 h</span>
+        de trabajo, muy por encima de lo previsto
+      </div>
+    </div>
+    <div class="col">
+      <div class="box" style="text-align:center;">
+        <span class="stat-num">3 días</span>
+        del 7 al 9 de diciembre
+      </div>
+    </div>
+    <div class="col">
+      <div class="box" style="text-align:center;">
+        <span class="stat-num">1.ª</span>
+        máquina «Difícil» que afrontábamos
+      </div>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <div class="box box-fail">
+        <span class="label-fail">Lo que no se ve en el mapa</span>
+        Tecnologías nuevas que tuvimos que estudiar sobre la marcha, exploits que no aplicaban y enfoques que abandonamos.
+      </div>
+    </div>
+    <div class="col">
+      <div class="box box-ok">
+        <span class="label-ok">Lo que nos sacó adelante</span>
+        Enumerar con paciencia, leer la pista correcta y replantear la estrategia cada vez que algo se atascaba.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIAPOSITIVA 8 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">08</span>
+    <span class="slide-kicker">FASE 1 · RECONOCIMIENTO</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2>Ver qué expone la máquina</h2>
+  <p>Partimos solo de la IP. Hay que descubrir qué servicios hay y por dónde se puede entrar.</p>
+  <div class="cols">
+    <div class="col">
+      <div class="box box-fail">
+        <span class="label-fail">Primero probamos</span>
+        Fuerza bruta de directorios (<code>dirsearch</code>) y búsqueda de subdominios en los tres puertos web.<br>
+        <strong>→ nada aprovechable.</strong>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box box-ok">
+        <span class="label-ok">Lo que funcionó</span>
+        La propia <strong>página de error 404</strong> de <code>geo.airways.htb</code> nos chivó la aplicación <code>/geonetwork</code>. El 3000 era un Rocket.Chat.
+      </div>
+    </div>
+  </div>
+  <div class="code-line">nmap -A redeye.htb &nbsp;|&nbsp; 22/ssh · 80/http · 443/https · 3000/http → redirige a geo.airways.htb</div>
+</div>
+
+<!-- DIAPOSITIVA 9 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">09</span>
+    <span class="slide-kicker">FASE 2 · ENUMERACIÓN</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2>Identificar producto y versión</h2>
+  <p>Sin la versión exacta no hay vulnerabilidad concreta que buscar. Fuimos a ponerle nombre a cada servicio.</p>
+  <div class="cols">
+    <div class="col">
+      <div class="box">
+        <span class="label-info">GeoNetwork</span>
+        El pie de la página <code>/geonetwork</code> lo dice claro:<br>
+        <strong>Powered by GeoNetwork 4.4.11.0</strong>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box">
+        <span class="label-info">Rocket.Chat</span>
+        En el puerto 3000, un workspace de chat corporativo:<br>
+        <strong>Rocket.Chat 8.8 · login SAML</strong>
+      </div>
+    </div>
+  </div>
+  <p style="margin-bottom:0;"><em>Enumerar = inventariar el objetivo sin atacarlo todavía. Con la versión de GeoNetwork en la mano, toca comprobar si es vulnerable.</em></p>
+</div>
+
+<!-- DIAPOSITIVA 10 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">10</span>
+    <span class="slide-kicker">FASE 2 · ANÁLISIS DE VULNERABILIDADES</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2>Ver que se puede ejecutar código</h2>
+  <p>Teníamos la versión exacta de GeoNetwork. El paso que nos llevó al ataque fue confirmar si esa versión era vulnerable.</p>
+  <div class="cols">
+    <div class="col">
+      <div class="box box-fail">
+        <span class="label-fail">Primero probamos</span>
+        Buscar exploits genéricos de GeoNetwork, sin fijarnos en la versión.<br>
+        <strong>→ mucho ruido y nada aplicable.</strong>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box box-ok">
+        <span class="label-ok">Lo que funcionó</span>
+        Investigar vulnerabilidades <strong>de esa versión concreta</strong>. Descubrimos que su motor <strong>XSLT</strong> permite ejecutar comandos: <strong>hay RCE</strong>.
+      </div>
+    </div>
+  </div>
+  <div class="box box-info" style="margin-bottom:0;">
+    <strong>RCE = ejecución remota de código en el servidor.</strong> No se lanza un exploit «por si acaso»: primero confirmas que hay una vía, y luego la preparas.
+  </div>
+</div>
+
+<!-- DIAPOSITIVA 11 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">11</span>
+    <span class="slide-kicker">FASE 3 · EXPLOTACIÓN</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2>Entrar en el servidor (RCE)</h2>
+  <p>Subimos una hoja <strong>XSLT</strong> maliciosa para que el motor de GeoNetwork ejecute comandos por nosotros.</p>
+  <div class="cols">
+    <div class="col">
+      <div class="box box-info">
+        <span class="label-info">El truco para que funcione</span>
+        No basta con subir el fichero: primero hay que obtener una <strong>cookie</strong> de sesión y un <strong>token XSRF</strong>, y acertar el endpoint.<br>
+        <strong>→ la subida correcta responde 201 Created.</strong>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box box-ok">
+        <span class="label-ok">Lo que funcionó</span>
+        Con la subida aceptada, la disparamos sobre el UUID de un registro del catálogo y cayó una shell.<br>
+        <code>uid=999(geonetwork) · host GN01</code>
+      </div>
+    </div>
+  </div>
+  <div class="code-line"># dos CVE encadenados: subida sin login + ejecución vía XSLT<br>POST /srv/api/formatters → 201 → GET .../records/&lt;UUID&gt;/... → shell</div>
+</div>
+
+<!-- DIAPOSITIVA 12 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">12</span>
+    <span class="slide-kicker">FASE 4 · POST-EXPLOTACIÓN</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2>Buscar credenciales dentro</h2>
+  <p>Ya dentro de GN01, el objetivo es encontrar algo que nos lleve más lejos.</p>
+  <div class="cols">
+    <div class="col">
+      <div class="box box-fail">
+        <span class="label-fail">Primero probamos</span>
+        Mirar dentro de la base de datos a ver qué guardaba.<br>
+        <strong>→ casi vacía: solo un hash poco útil.</strong>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box box-ok">
+        <span class="label-ok">Lo que funcionó</span>
+        Leer el fichero de configuración de la aplicación: ahí estaban, en texto plano, las credenciales de la base de datos.<br>
+        <strong>usuario gn_app · PostgreSQL</strong>
+      </div>
+    </div>
+  </div>
+  <p style="margin-bottom:0;"><em>Esa credencial parecía poca cosa… pero fue la que hizo posible el siguiente paso.</em></p>
+</div>
+
+<!-- DIAPOSITIVA 13 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">13</span>
+    <span class="slide-kicker">FASE 4 · EL PASO MÁS INGENIOSO</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2>Leer un fichero prohibido</h2>
+  <p>Un fichero de configuración interno tenía credenciales jugosas, pero nuestro usuario no tenía permiso para abrirlo.</p>
+  <div class="cols">
+    <div class="col">
+      <div class="box box-fail">
+        <span class="label-fail">Primero probamos</span>
+        Abrirlo directamente.<br>
+        <strong>→ permiso denegado (solo root y el grupo gisops podían leerlo).</strong>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box box-ok">
+        <span class="label-ok">Lo que funcionó</span>
+        Un servicio que sí tenía permiso procesa ficheros en una carpeta donde nosotros escribimos. Le pasamos uno que trata el fichero como una imagen… y nos lo leyó.<br>
+        <strong>→ credenciales del chat (gabby.t)</strong>
+      </div>
+    </div>
+  </div>
+  <div class="box box-info" style="margin-bottom:0;">
+    <strong>Abuso de confianza entre procesos:</strong> usamos los permisos de otro para leer lo que nosotros no podíamos.
+  </div>
+</div>
+
+<!-- DIAPOSITIVA 14 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">14</span>
+    <span class="slide-kicker">FASE 4 · MOVIMIENTO LATERAL</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2>El chat interno y el cebo de Owen</h2>
+  <p>Con las credenciales de <strong>gabby.t</strong> entramos al Rocket.Chat (login SAML). Y ahí aparece la oportunidad.</p>
+  <div class="cols">
+    <div class="col">
+      <div class="box box-info">
+        <span class="label-info">El mensaje de Owen</span>
+        Un compañero, <strong>Owen</strong>, le pide a Gabby un informe de baja de GeoNetwork… <strong>y que le envíe el enlace</strong> cuando esté listo.
+      </div>
+    </div>
+    <div class="col">
+      <div class="box box-ok">
+        <span class="label-ok">La idea</span>
+        Si le mandamos un enlace que controlamos, su Windows intentará autenticarse contra nosotros. Podríamos <strong>robar su identidad</strong>.
+      </div>
+    </div>
+  </div>
+  <p style="margin-bottom:0;"><em>Esto no es un exploit: es <strong>ingeniería social</strong>. Pero conseguir ese hash fue mucho más lioso de lo que parece…</em></p>
+</div>
+
+<!-- DIAPOSITIVA 15 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">15</span>
+    <span class="slide-kicker">FASE 4 · ROBO DE SESIÓN (PIVOT 3)</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2>El hash que no llegaba</h2>
+  <p>Le mandamos el enlace a Owen esperando capturar su autenticación. Aquí vino el primer gran atasco.</p>
+  <div class="cols">
+    <div class="col">
+      <div class="box box-fail">
+        <span class="label-fail">Primero probamos</span>
+        Montar un escuchador y mandarle la URL con nuestra IP. Owen conecta… pero <strong>el hash NTLM no llega</strong>.<br>
+        <strong>→ Windows solo auto-autentica NTLM contra nombres «single-label» (zona Intranet).</strong>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box box-ok">
+        <span class="label-ok">Lo que funcionó</span>
+        Túnel con <strong>chisel</strong> a la red interna → crear un <strong>registro DNS de nombre corto</strong> (<code>bloodyAD</code>) → lanzar <strong>responder</strong> → reenviarle esa URL corta.<br>
+        <strong>→ capturamos el NTLMv1 de Owen.F</strong>
+      </div>
+    </div>
+  </div>
+  <div class="box box-info" style="margin-bottom:0;">
+    <strong>Single-label host</strong> = nombre sin dominio (p. ej. <code>http://pwned</code>); Windows lo trata como intranet de confianza y sí envía el NTLM.
+  </div>
+</div>
+
+<!-- DIAPOSITIVA 16 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">16</span>
+    <span class="slide-kicker">FASE 4 · ROBO DE SESIÓN (PIVOT 3)</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2>Relay a ADFS y robo de la sesión</h2>
+  <p>Teníamos el hash NTLMv1 de Owen. El problema: no es crackeable.</p>
+  <div class="cols">
+    <div class="col">
+      <div class="box box-fail">
+        <span class="label-fail">Primero probamos</span>
+        Crackear el hash para sacar su contraseña.<br>
+        <strong>→ inviable.</strong>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box box-ok">
+        <span class="label-ok">Lo que funcionó</span>
+        Reenviarlo (<strong>relay</strong>) al portal ADFS con <strong>adfsrelay</strong>. Nos autentica como Owen y nos quedamos con sus <strong>cookies de sesión</strong>.<br>
+        Inyectamos esas cookies en el navegador (<strong>Pass-the-Cookie</strong>) y ya entramos al chat <strong>como Owen</strong>.
+      </div>
+    </div>
+  </div>
+  <div class="code-line">Successfully authenticated to ADFS as AIRWAYS\Owen.F &nbsp;|&nbsp; Pass-the-Cookie = reutilizar la sesión sin contraseña</div>
+</div>
+
+<!-- DIAPOSITIVA 17 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">17</span>
+    <span class="slide-kicker">FASE 4 · TOMA DE CUENTA (PIVOT 4)</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2>De Owen a isabel.o</h2>
+  <p>Ya navegamos por el chat como Owen. En sus mensajes privados estaba el premio.</p>
+  <div class="cols">
+    <div class="col">
+      <div class="box box-fail">
+        <span class="label-fail">La pista en los DMs de Owen</span>
+        Owen había reseteado por chat la contraseña de <strong>isabel.o</strong>… pero era de <strong>un solo uso</strong> (cambio obligatorio).<br>
+        <strong>→ iniciar sesión con ella directamente: falla.</strong>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box box-ok">
+        <span class="label-ok">Lo que funcionó</span>
+        Cambiarla nosotros (sesión nula) y comprobar privilegios:<br>
+        <code>isabel.o → admin local de WKSTN01 (Pwn3d!)</code><br>
+        Con la credencial ya operativa, entramos por <strong>RDP</strong> a WKSTN01.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIAPOSITIVA 18 -->
+<div class="slide" style="border-left: 4px solid #3fb950;">
+  <div class="slide-header">
+    <span class="slide-num">18</span>
+    <span class="slide-kicker">PRIMERA BANDERA</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2><span class="badge badge-green">user.txt</span> &nbsp;Acceso inicial completado</h2>
+  <p>Entramos por <strong>RDP</strong> a WKSTN01 como <strong>isabel.o</strong>… pero la bandera no estaba donde esperábamos.</p>
+  <div class="cols">
+    <div class="col">
+      <div class="box box-fail">
+        <span class="label-fail">Primero probamos</span>
+        Buscar <code>user.txt</code> en el perfil de isabel.o (su escritorio y carpetas de usuario).<br>
+        <strong>→ no aparece: la flag estaba en el perfil del Administrador, fuera de nuestro alcance directo.</strong>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box box-ok">
+        <span class="label-ok">Lo que funcionó</span>
+        <strong>BloodHound</strong> confirmó que isabel.o es <strong>administradora local</strong> de WKSTN01 (antes hubo que sincronizar el reloj con el DC para la recolección). Abrimos PowerShell <strong>como administrador</strong> y leímos la bandera desde el escritorio del Administrador.<br>
+        <strong>→ user.txt capturada.</strong>
+      </div>
+    </div>
+  </div>
+  <div class="box box-ok" style="margin-bottom:0;">
+    Esto cierra el acceso inicial. Costó cinco pivotes encadenados: <strong>RCE → BD → chat → robo de sesión → toma de cuenta</strong>.
+  </div>
+</div>
+
+<!-- DIAPOSITIVA 19 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">19</span>
+    <span class="slide-kicker">FASE 5 · ESCALADA</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2>Un certificado que da privilegios (ESC13)</h2>
+  <p>BloodHound nos mostró que <code>isabel.o</code> pertenece al grupo <strong>GP Management</strong>. Y AD CS tenía una plantilla mal configurada.</p>
+  <div class="cols">
+    <div class="col">
+      <div class="box box-fail">
+        <span class="label-fail">Primero probamos</span>
+        Pedir el certificado con la herramienta habitual (<code>certipy</code>).<br>
+        <strong>→ fallaba: la plantilla exige clave ECDSA P-256 y certipy emite RSA.</strong>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box box-ok">
+        <span class="label-ok">Lo que funcionó</span>
+        Emitirlo desde <strong>Windows</strong> (<code>certreq</code>) y pedir un ticket con <strong>Rubeus</strong>. Al pedirlo, el sistema nos mete en el grupo privilegiado.<br>
+        <strong>→ permiso de escritura sobre OU=IT</strong>
+      </div>
+    </div>
+  </div>
+  <div class="box box-info" style="margin-bottom:0;">
+    <strong>ESC13</strong> = la política de emisión del certificado está ligada a un grupo (<code>GPO-Auditors</code>); al solicitarlo, su SID entra en tu ticket Kerberos.
+  </div>
+</div>
+
+<!-- DIAPOSITIVA 20 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">20</span>
+    <span class="slide-kicker">FASE 5 · OBSTÁCULOS RECURRENTES</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2>Lo que más nos frenó</h2>
+  <p>Además de los fallos de cada paso, hubo problemas técnicos que aparecían una y otra vez. Aquí se fueron muchas horas.</p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:45%;">Problema</th>
+        <th style="width:55%;">Cómo lo resolvimos</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Desfase de reloj</strong> <em>(Kerberos es muy sensible a la hora)</em></td>
+        <td>Sincronizar la hora con el controlador antes de cada acción.</td>
+      </tr>
+      <tr>
+        <td><strong>LDAP endurecido</strong> en el controlador</td>
+        <td>Renunciar a las herramientas automáticas y trabajar a mano por el túnel.</td>
+      </tr>
+      <tr>
+        <td><strong>DNS interno lento</strong></td>
+        <td>Enumerar de forma dirigida desde el propio Windows.</td>
+      </tr>
+      <tr>
+        <td><strong>La herramienta de certificados fallaba</strong></td>
+        <td>Emitir el certificado desde Windows (<code>certreq</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Tickets Kerberos incompatibles</strong></td>
+        <td>Mantener dos formatos distintos, uno por herramienta.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- DIAPOSITIVA 21 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">21</span>
+    <span class="slide-kicker">FASE 5 · LA PARTE MÁS DURA</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2>Inyectar una política maliciosa (OUned)</h2>
+  <p>Con escritura sobre la OU, inyectamos una <strong>política de grupo (GPO)</strong> que añade a <code>isabel.o</code> a los administradores.</p>
+  <div class="cols">
+    <div class="col">
+      <div class="box box-fail">
+        <span class="label-fail">Primero probamos</span>
+        Lanzar la herramienta (<code>OUned</code>) directamente.<br>
+        <strong>→ cascada de errores: DNS que no resolvía, SPN y claves que faltaban.</strong>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box box-ok">
+        <span class="label-ok">El andamiaje que hizo falta</span>
+        Cuenta de equipo <code>OUNEDSRV$</code> (con SPN y claves), registro DNS, un recurso SMB y un <strong>segundo túnel</strong>, y disparar <code>gpupdate</code> en el DC.<br>
+        <strong>→ isabel.o añadida a los administradores</strong>
+      </div>
+    </div>
+  </div>
+  <div class="box box-info" style="margin-bottom:0;">
+    No es un exploit de un clic: es <strong>orquestar media red</strong> para que el controlador confíe en nuestra GPO.
+  </div>
+</div>
+
+<!-- DIAPOSITIVA 22 -->
+<div class="slide" style="border-left: 4px solid #3fb950;">
+  <div class="slide-header">
+    <span class="slide-num">22</span>
+    <span class="slide-kicker">SEGUNDA BANDERA · CONTROL DEL DOMINIO</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2><span class="badge badge-green">root.txt</span> &nbsp;Domain Admin en airways.htb</h2>
+  <p><strong>isabel.o</strong> ya está en los administradores del dominio: control total de <code>airways.htb</code>.</p>
+  <div class="cols">
+    <div class="col">
+      <div class="box box-fail">
+        <span class="label-fail">Primero probamos</span>
+        Leer <code>root.txt</code> por RDP en el controlador.<br>
+        <strong>→ no se puede: el token de RDP está filtrado por UAC.</strong>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box box-ok">
+        <span class="label-ok">Lo que funcionó</span>
+        Leerla <strong>por red</strong> (SMB) con un ticket fresco, desde el <code>C$</code> del controlador.
+      </div>
+    </div>
+  </div>
+  <p style="margin-bottom:0; font-size:8.8pt; color:#8b949e;"><em>Nota: la capturamos justo al cierre del plazo, sin tiempo de documentarla en el informe escrito. Queda recogida aquí.</em></p>
+</div>
+
+<!-- DIAPOSITIVA 23 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">23</span>
+    <span class="slide-kicker">06 · RESULTADOS</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2>Hallazgos por severidad</h2>
+  <p><strong>16 hallazgos en total.</strong> Lo importante: ninguno da el dominio por sí solo; es la <strong>suma encadenada</strong>.</p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:22%;">Severidad</th>
+        <th style="width:78%;">Hallazgos</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong style="color:#ff7b72;">Crítica · 2</strong></td>
+        <td>Procesamiento inseguro de XSLT · Ejecución remota de código (RCE).</td>
+      </tr>
+      <tr>
+        <td><strong style="color:#ffa657;">Alta · 9</strong></td>
+        <td>Credenciales en ficheros y en el chat · relay NTLM · segmentación de red insuficiente · admin local · AD CS mal configurado (ESC13) · hash de cuenta comprometido.</td>
+      </tr>
+      <tr>
+        <td><strong style="color:#e3b341;">Media · 1</strong></td>
+        <td>Creación de cuentas de equipo en el dominio.</td>
+      </tr>
+      <tr>
+        <td><strong style="color:#79c0ff;">Informativa · 4</strong></td>
+        <td>Puertos y servicios · identificación de versiones · rutas web.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- DIAPOSITIVA 24 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">24</span>
+    <span class="slide-kicker">06 · DEFENSA</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2>Cómo romper la cadena</h2>
+  <p>Cada eslabón tiene una contramedida sencilla. Basta cortar unos pocos para que el ataque no llegue al dominio.</p>
+  <div class="cols">
+    <div class="col">
+      <div class="box box-info">
+        <span class="label-info">Aplicación</span>
+        Actualizar GeoNetwork y no guardar credenciales en ficheros de configuración.
+      </div>
+      <div class="box box-info">
+        <span class="label-info">Identidad</span>
+        MFA en el chat, nunca contraseñas por mensajería y restringir NTLM.
+      </div>
+    </div>
+    <div class="col">
+      <div class="box box-ok">
+        <span class="label-ok">Active Directory</span>
+        Auditar las plantillas de certificado (ESC13) y los permisos sobre las unidades organizativas.
+      </div>
+      <div class="box box-ok">
+        <span class="label-ok">Red</span>
+        Segmentar para que la DMZ no alcance la red del dominio.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIAPOSITIVA 25 -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="slide-num">25</span>
+    <span class="slide-kicker">06 · CIERRE</span>
+    <span class="slide-tag">RedEye · HTB</span>
+  </div>
+  <h2>Conclusiones</h2>
+  <p>Partiendo solo de una IP, encadenamos varias vulnerabilidades hasta el control del dominio y capturamos las dos banderas.</p>
+  <div class="cols">
+    <div class="col">
+      <div class="box">
+        <span class="label-info">Lo que aprendimos</span>
+        Una máquina Difícil no se resuelve con herramientas automáticas. El valor estuvo en la <strong>paciencia</strong>, el <strong>razonamiento</strong> y en <strong>probar y fallar</strong> hasta dar con la vía.
+      </div>
+    </div>
+    <div class="col">
+      <div class="box">
+        <span class="label-ok">La lectura defensiva</span>
+        Software actualizado, cero secretos en ficheros y chats, y un Active Directory bien configurado habrían cortado la cadena.
+      </div>
+    </div>
+  </div>
+  <div class="box box-info" style="margin-bottom:0;">
+    <strong>En una frase:</strong> el compromiso total no vino de un fallo espectacular, sino de muchas debilidades pequeñas bien encadenadas.
+  </div>
+</div>
+
+<!-- DIAPOSITIVA 26 -->
+<div class="slide" style="border-bottom: 4px solid #f85149;">
+  <div class="slide-header">
+    <span class="slide-num">26</span>
+    <span class="slide-kicker">CIERRE</span>
+    <span class="slide-tag">airways.htb</span>
+  </div>
+  <h1>Gracias · ¿Preguntas?</h1>
+  <p class="subtitle">RedEye · de una web pública al control del dominio</p>
+  <div class="cols">
+    <div class="col">
+      <div class="box">
+        <span class="label-info">Equipo</span>
+        José Ramsés Moreno · Mario Rodríguez del Sastre
+      </div>
+    </div>
+    <div class="col">
+      <div class="box">
+        <span class="label-info">Asignatura</span>
+        Hacking Ético · Máster en Ciberseguridad USAL
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
